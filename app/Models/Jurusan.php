@@ -3,5 +3,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 class Jurusan extends Model
 {
-protected $fillable = ['kode', 'nama'];
+    protected $fillable = [
+        'kode', 
+        'nama',
+        'jenjang',
+        'akreditasi',
+        'keterangan'
+        ];
 }

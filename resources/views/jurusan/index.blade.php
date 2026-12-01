@@ -14,8 +14,12 @@
             <th>No</th>
             <th>Kode</th>
             <th>Nama Jurusan</th>
+            <th>jenjang</th>
+            <th>akreditasi</th>
+            <th>keterangan</th>
             <th>Dibuat</th>
             <th>Aksi</th>
+            <th>Update</th>
         </tr>
 
         @forelse ($jurusans as $j)
@@ -23,15 +27,23 @@
                 <td>{{ $loop->iteration }}</td>
                 <td>{{ $j->kode }}</td>
                 <td>{{ $j->nama }}</td>
+                <td>{{ $j->jenjang}}</td>
+                <td>{{ $j->akreditasi}}</td>
+                <td>{{ $j->keterangan}}</td>
                 <td>{{ $j->created_at->format('d-m-Y H:i') }}</td>
-
                 <td>
                     <a href="{{ url('/jurusan/' . $j->id) }}">
                         Detail
                     </a>
                 </td>
+                <td>
+                    <a href="{{ route('jurusan.edit', $j->id) }}">
+                        Ubah
+                    </a>
+                </td>
             </tr>
         @empty
+
             <tr>
                 <td colspan="5">Belum ada data.</td>
             </tr>

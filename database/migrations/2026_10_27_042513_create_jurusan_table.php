@@ -15,6 +15,9 @@ return new class extends Migration
             $table->id(); 
             $table->string('kode', 5)->unique(); 
             $table->string('nama', 100); 
+            $table->string('jenjang', 20);
+            $table->string('akreditasi', 20);
+            $table->text('keterangan')->nullable();
             $table->timestamps(); 
             });
     }
